@@ -2,7 +2,8 @@ import { prefersReducedMotion, setupGsap } from "@/lib/motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Same card and ride as the live CtaTunnel, so the two compare one to one.
-const CARD_MAX_W = 1216;
+// The site's 1440px column less its 32px side padding.
+const CARD_MAX_W = 1376;
 const CARD_GUTTER = 24;
 const CARD_H = (vw: number, vh: number) =>
   vh > vw ? Math.min(vh * 0.72, 640) : Math.min(Math.max(vh * 0.55, 420), 560);

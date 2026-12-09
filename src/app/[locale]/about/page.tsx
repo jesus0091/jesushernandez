@@ -63,7 +63,7 @@ export default async function AboutPage({ params }: Props) {
         }}
       />
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-[1280px] px-6 pt-32 pb-24 md:px-8 md:pt-40">
+      <main id="main-content" className="mx-auto w-full max-w-[1440px] px-6 pt-32 pb-24 md:px-8 md:pt-40">
         <header className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-16">
           <div className="flex flex-col gap-4">
             <SectionLabel animate="none">{t("label")}</SectionLabel>

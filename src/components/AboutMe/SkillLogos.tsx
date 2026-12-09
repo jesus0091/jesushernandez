@@ -24,7 +24,7 @@ export default function SkillLogos() {
   );
 
   return (
-    <div aria-hidden className="skill-logos relative mt-12 overflow-hidden py-8 md:mt-20 md:py-10">
+    <div aria-hidden className="skill-logos relative mt-8 overflow-hidden py-6 md:mt-6 md:py-8">
       <div className="skill-logos-track flex w-max">
         {set}
         {set}

@@ -53,7 +53,7 @@ export default function WorkDetail({ work }: { work: Work }) {
 
   return (
     <div ref={containerRef} style={themeVars} className="w-full overflow-x-clip pb-6 md:pb-8">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-8">
+      <div className="mx-auto max-w-[1440px] px-6 md:px-8">
         {/* The opening screen: the breadcrumb on top, the title and the banner sitting at the bottom. */}
         <div className="flex min-h-[100svh] flex-col pt-24 pb-6 md:pt-28 md:pb-8">
           {/* Where you are (and the way back), then the title on its own line. */}

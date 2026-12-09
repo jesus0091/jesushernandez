@@ -1,205 +1,142 @@
 "use client";
 
-import {
-  ArrowRight,
-  BehanceLogo,
-  GithubLogo,
-  LinkedinLogo,
-} from "@/components/icons";
-import React, { useLayoutEffect, useRef } from "react";
-
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ButtonInner, buttonClass } from "@/components/PillButton";
-import { Link } from "@/i18n/navigation";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SectionHeading from "../motion/SectionHeading";
-import SectionLabel from "../SectionLabel";
-import gsap from "gsap";
+
+import { useNearViewport } from "@/components/motion/useNearViewport";
+import { isTouchScreen, prefersReducedMotion, setupGsap } from "@/lib/motion";
+import { CustomEase } from "gsap/CustomEase";
 import { useRecede } from "../motion/useRecede";
+import SectionLabel from "../SectionLabel";
 
-type AboutTextProps = {
-  pinDistance?: number;
-  wordStagger?: number;
-  wordDuration?: number;
-  wordOffsetY?: number;
-};
+type Fact = { term: string; value: string };
 
-const AboutText: React.FC<AboutTextProps> = ({
-  pinDistance = 60,
-  wordStagger = 0.03,
-  wordDuration = 0.35,
-  wordOffsetY = 10,
-}) => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const paraRef = useRef<HTMLParagraphElement | null>(null);
-  const boxRef = useRef<HTMLDivElement | null>(null);
-  const rightColRef = useRef<HTMLDivElement | null>(null);
-  const gridRef = useRef<HTMLDivElement | null>(null);
-
-  useRecede(sectionRef, gridRef);
+/**
+ * About, kept short: one paragraph that writes itself in word by word (the
+ * entrance from the Resto Experience AI audit: each word rises out of a blur in
+ * orange and settles in its own color), the portrait beside it at its height,
+ * and four facts.
+ */
+export default function AboutText() {
   const t = useTranslations("about");
-  const tSocial = useTranslations("home");
-  // The paragraph marks its bold phrases with <b>…</b>.
-  const segments = (t.raw("body") as string)
-    .split(/(<b>.*?<\/b>)/)
-    .filter(Boolean)
-    .map((part) =>
-      part.startsWith("<b>")
-        ? { text: part.slice(3, -4), bold: true }
-        : { text: part, bold: false }
-    );
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const near = useNearViewport(sectionRef);
+
+  useRecede(sectionRef, contentRef);
+
+  const facts = t.raw("facts") as Fact[];
+  const lead = t("lead").split(" ");
+  const body = t("body").split(" ");
 
   useLayoutEffect(() => {
-    if (typeof window === "undefined") return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const reduce =
-      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+    if (!near) return;
+    const root = sectionRef.current;
+    if (!root || prefersReducedMotion()) return;
+    const gsap = setupGsap();
 
     const ctx = gsap.context(() => {
-      const section = sectionRef.current!;
-      const para = paraRef.current!;
-      const box = boxRef.current!;
-      const words = Array.from(para.querySelectorAll<HTMLElement>("[data-word]"));
-
-      if (reduce) {
-        gsap.set([box, words], { opacity: 1, x: 0, y: 0, clipPath: "none", scale: 1, rotateX: 0, yPercent: 0 });
-        return;
-      }
-
-      gsap.set(box,   { clipPath: "inset(100% 0 0 0)", willChange: "transform,opacity" });
-
-      gsap.timeline({
-        defaults: { ease: "power3.out" },
-        scrollTrigger: {
-          trigger: section,
-          start: "top 80%",
-          once: true,
-        },
-      })
-        .to(box,   { clipPath: "inset(0% 0 0 0)", duration: 0.9, ease: "power4.out" }, 0);
-
-      // Text "writes itself": words go from faint to full ink, scrubbed with scroll.
-      const writeIn = gsap.fromTo(
-        words,
-        { opacity: 0.15 },
+      // Word by word: up 0.35em, from orange to the paragraph's own color, out
+      // of an 8px blur. Touch screens skip the blur: animating it while
+      // scrolling stutters on Safari iOS. The weight stays put, so the lines
+      // never reflow while the words come in.
+      const text = root.querySelector<HTMLElement>("[data-about-text]")!;
+      const em = parseFloat(getComputedStyle(text).fontSize);
+      gsap.from(text.querySelectorAll("[data-word]"), {
+        opacity: 0,
+        y: 0.35 * em,
+        color: "#ff6600",
+        ...(isTouchScreen() ? {} : { filter: "blur(8px)" }),
+        duration: 0.75,
+        ease: CustomEase.create("letterIn", "0.2, 0.7, 0.2, 1"),
+        stagger: 0.03,
+        clearProps: "all",
+        scrollTrigger: { trigger: text, start: "top 80%", once: true },
+      });
+      gsap.fromTo(
+        "[data-portrait]",
+        { clipPath: "inset(100% 0 0 0)" },
         {
-          opacity: 1,
-          stagger: 0.1,
-          ease: "none",
-          immediateRender: false,
-          scrollTrigger: { trigger: para, start: "top 95%", end: "center center", scrub: true },
+          clipPath: "inset(0% 0 0 0)",
+          duration: 1.1,
+          ease: "power4.out",
+          scrollTrigger: { trigger: "[data-portrait]", start: "top 85%", once: true },
         }
       );
-      // The faint start is the effect's first frame, not the text's resting
-      // state: apply it only as the paragraph reaches the screen, so the page
-      // loads with full-contrast text.
-      ScrollTrigger.create({
-        trigger: para,
-        start: "top bottom",
-        once: true,
-        onEnter: () => {
-          if (!writeIn.scrollTrigger?.progress) gsap.set(words, { opacity: 0.15 });
-        },
+      gsap.from("[data-fact]", {
+        autoAlpha: 0,
+        y: 16,
+        duration: 0.8,
+        ease: "power3.out",
+        stagger: 0.12,
+        scrollTrigger: { trigger: "[data-facts]", start: "top 90%", once: true },
       });
-    }, sectionRef);
+    }, root);
 
     return () => ctx.revert();
-  }, [pinDistance, wordStagger, wordDuration, wordOffsetY]);
+  }, [near]);
+
+  const renderWords = (words: string[], tone: string) =>
+    words.map((w, i) => (
+      <span key={i}>
+        <span data-word className={`inline-block ${tone}`}>
+          {w}
+        </span>{" "}
+      </span>
+    ));
 
   return (
-    <section
-      ref={sectionRef}
-      id="about"
-      className="relative scroll-mt-20 pt-28 pb-20 md:pt-40 md:pb-28 flex gap-16 flex-col items-center justify-center"
-    >
-      <div ref={gridRef} className="relative grid grid-cols-1 md:grid-cols-2 max-w-[1280px] w-full px-6 md:px-8 gap-4 md:gap-10 mx-auto">
-        <div className="flex-1 flex h-full w-full items-center justify-center">
-          {/* Phones get a short band framed on the face; from md up it fills the column. */}
+    <section ref={sectionRef} id="about" className="relative scroll-mt-20 pt-28 pb-20 md:pt-40 md:pb-32">
+      <div ref={contentRef} className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-6 md:px-8">
+        <SectionLabel>{t("label")}</SectionLabel>
+
+        {/* The portrait sits left of the paragraph and takes its height. Phones get a short
+            band framed on the face, above the text. */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-stretch md:gap-12">
           <div
-            ref={boxRef}
-            className="relative rounded-card w-full overflow-hidden aspect-[16/10] md:aspect-auto md:min-h-full"
+            data-portrait
+            className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-card bg-[var(--color-line-1)] md:aspect-auto md:min-h-[280px] md:w-[clamp(200px,19vw,280px)]"
           >
             <Image
               src="/images/about_me.webp"
               alt="Jesús Hernández"
               fill
-              className="object-cover object-[50%_20%] md:object-top"
-              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-[50%_15%]"
+              sizes="(max-width: 768px) 100vw, 280px"
             />
             {/* Film grain over the portrait, like the rest of the page. */}
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[image:var(--grain-image)] bg-[size:var(--grain-size)_var(--grain-size)] opacity-75 mix-blend-overlay"
             />
-            <div className="absolute bottom-0 left-0 right-0 flex flex-row gap-1 p-3 md:p-4 justify-end">
-              <Link
-                href="https://www.linkedin.com/in/jesushernandez91/"
-                data-sfx="social"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={tSocial("linkedin")}
-                className="flex w-10 h-10 md:w-12 md:h-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors"
-              >
-                <LinkedinLogo />
-              </Link>
-              <Link
-                href="https://github.com/jesus0091"
-                data-sfx="social"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={tSocial("github")}
-                className="flex w-10 h-10 md:w-12 md:h-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors"
-              >
-                <GithubLogo />
-              </Link>
-              <Link
-                href="https://www.behance.net/devjesushernandez"
-                data-sfx="social"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={tSocial("behance")}
-                className="flex w-10 h-10 md:w-12 md:h-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors"
-              >
-                <BehanceLogo />
-              </Link>
-            </div>
           </div>
-        </div>
 
-        <div ref={rightColRef} className="relative flex-1 flex flex-col gap-6 py-4">
-
-          <div className="flex flex-col gap-3">
-            <SectionLabel>{t("label")}</SectionLabel>
-            <SectionHeading className="select-none max-md:text-balance text-2xl sm:text-3xl md:text-6xl leading-tighter font-semibold tracking-title text-[var(--black)]">
-              {t("heading")}
-            </SectionHeading>
-          </div>
           <p
-            ref={paraRef}
-            className="flex flex-wrap gap-y-1 gap-x-1.5 md:gap-1.5 text-base md:text-lg font-medium text-[var(--muted)]"
+            data-about-text
+            className="min-w-0 max-w-[1040px] self-center text-2xl md:text-[clamp(1.75rem,1.1rem+1.35vw,2.625rem)] leading-[1.25] font-medium tracking-[-0.02em] text-pretty"
           >
-            {segments.map((seg, si) =>
-              seg.text.trim().split(" ").map((w, wi) => (
-                <span
-                  key={`${si}-${wi}`}
-                  data-word
-                  className={seg.bold ? "text-[var(--black)]" : ""}
-                >
-                  {w}
-                </span>
-              ))
-            )}
+            {renderWords(lead, "text-[var(--black)]")}
+            {renderWords(body, "text-[var(--color-ink-4)]")}
           </p>
-          <Link href="/works" data-sfx="cta" className={buttonClass()}>
-            <ButtonInner icon={ArrowRight}>{t("cta")}</ButtonInner>
-          </Link>
         </div>
+
+        {/* One row of four from lg up, split by vertical rules; two by two, then stacked, below. */}
+        <dl data-facts className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:border-t lg:border-[var(--color-line-2)] lg:pt-7">
+          {facts.map((f, i) => (
+            <div
+              key={f.term}
+              data-fact
+              className={`flex flex-col gap-2.5 border-t border-[var(--color-line-2)] py-5 lg:border-t-0 lg:py-1 ${
+                i === 0 ? "lg:pr-8" : "lg:border-l lg:px-8"
+              } ${i % 2 === 1 ? "sm:pl-8" : ""}`}
+            >
+              <dt className="font-mono text-base uppercase text-[var(--color-ink-4)]">{f.term}</dt>
+              <dd className="text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--black)]">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
-};
-
-export default AboutText;
+}

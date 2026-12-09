@@ -227,7 +227,7 @@ export default function Navbar() {
               : "grain-surface border-b border-black/[0.08]",
         ].filter(Boolean).join(" ")}
       >
-        <nav className="max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between h-[72px]">
+        <nav className="max-w-[1440px] mx-auto px-6 lg:px-8 flex items-center justify-between h-[72px]">
           <div className="flex items-center gap-3 lg:gap-4">
             <Link
               href="/"
@@ -307,7 +307,7 @@ export default function Navbar() {
       {/* Logo layer: same grid as the header's nav, but outside its blend, so
           the face and its square never invert while the brush passes. */}
       <div aria-hidden className="hidden md:block fixed top-0 left-0 right-0 z-50 pointer-events-none">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center h-[72px]">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-8 flex items-center h-[72px]">
           <Image
             src="/images/facebrand.png"
             alt=""

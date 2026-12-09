@@ -133,7 +133,7 @@ export default async function ServicePage({ params }: Props) {
         }}
       />
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-[1280px] px-6 pt-28 pb-24 md:px-8">
+      <main id="main-content" className="mx-auto w-full max-w-[1440px] px-6 pt-28 pb-24 md:px-8">
         {/* One screen, like the works and services heroes: the service's colour and
             sketch on top, the name low on the left, the line, price and CTA on the right. */}
         <header className="flex min-h-[calc(100svh-7rem)] flex-col gap-10 border-b border-[var(--color-line-1)] pb-10 md:min-h-[calc(100svh-7rem)]">

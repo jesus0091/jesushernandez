@@ -36,7 +36,7 @@ export default async function BlogPage({ params }: Props) {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="mx-auto min-h-svh w-full max-w-[1280px] px-6 pt-32 pb-24 md:px-8 md:pt-40">
+      <main id="main-content" className="mx-auto min-h-svh w-full max-w-[1440px] px-6 pt-32 pb-24 md:px-8 md:pt-40">
         {/* The intro on the left, a small square of the works and services pixel grid on the right. */}
         <header className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="flex flex-col gap-4 md:col-span-8">

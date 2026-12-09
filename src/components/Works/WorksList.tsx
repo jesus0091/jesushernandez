@@ -47,7 +47,7 @@ export default function WorksList() {
       <h2 id="works-list-heading" className="sr-only">
         All projects
       </h2>
-      <ul ref={gridRef} className="mx-auto max-w-[1280px] px-6 md:px-8 border-b border-[var(--color-line-2)]">
+      <ul ref={gridRef} className="mx-auto max-w-[1440px] px-6 md:px-8 border-b border-[var(--color-line-2)]">
         {WORKS.map((work) => (
           <li key={work.id} className="work-card border-t border-[var(--color-line-2)]">
             {/* One row per project: a large cover, then category, name and
@@ -56,18 +56,20 @@ export default function WorksList() {
               href={`/works/${work.id}`}
               className="group grid grid-cols-1 gap-5 py-8 md:grid-cols-[minmax(0,440px)_1fr_auto] md:items-center md:gap-10 md:py-10"
             >
-              {/* Covers are exported at 1600×707. */}
-              <div className="relative aspect-[1600/707] w-full overflow-hidden rounded-2xl bg-zinc-100">
-                <div data-zoom className="absolute inset-0">
-                  {/* The plain cover, even for projects with a mosaic: the mosaic reads as
-                      noise at this size and repeats the wall above. */}
-                  <Image
-                    src={work.cover}
-                    alt={work.title}
-                    fill
-                    sizes="(min-width: 768px) 440px, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
+              {/* Covers are exported at 1600×707, inset 6px in a frame like the project cards. */}
+              <div className="rounded-card border border-black/[0.06] bg-white/70 p-1.5 transition-colors duration-300 ease-out group-hover:border-black/[0.12] group-hover:bg-white">
+                <div className="relative aspect-[1600/707] w-full overflow-hidden rounded-[calc(var(--radius-card)-6px)] bg-zinc-100">
+                  <div data-zoom className="absolute inset-0">
+                    {/* The plain cover, even for projects with a mosaic: the mosaic reads as
+                        noise at this size and repeats the wall above. */}
+                    <Image
+                      src={work.cover}
+                      alt={work.title}
+                      fill
+                      sizes="(min-width: 768px) 440px, 100vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
                 </div>
               </div>
 

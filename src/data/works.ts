@@ -30,8 +30,60 @@ export type Work = {
 
 export const WORKS: Work[] = [
   {
-    id: "ristario",
+    id: "resto-experience-platform",
     index: "01",
+    category: "Product Design & Development",
+    title: "One platform to run a restaurant agency",
+    titleLines: ["One platform to run", "a restaurant agency"],
+    productName: "Resto Experience Platform",
+    role: "Product Engineer",
+    description:
+      "The agency's internal platform, conceived, designed and built from scratch: client management, social media, reporting, delivery and reputation, with AI agents for Instagram and WhatsApp. I lead its development and the team behind it.",
+    overview: {
+      client: "Resto Experience",
+      sector: "Restaurants · Marketing agency",
+      about:
+        "Resto Experience is a restaurant marketing agency in Atlanta: social, SEO, content, paid ads, web and delivery for independent restaurants and multi-location groups, run by one team.",
+      work: "I conceived, designed and built the platform from scratch, and I lead its development: client management, social media, reporting, delivery and reputation, with AI agents for Instagram and WhatsApp.",
+    },
+    cover: "/images/resto-platform/cover.webp",
+    // Order matters: the mosaic deals even and odd entries to alternating rows.
+    mosaic: ["command-center", "content", "team", "reputation", "light", "portfolio", "login"].map(
+      (name) => `/images/resto-platform/${name}.webp`,
+    ),
+    technologies: ["NextJS", "ReactJS", "TypeScript", "TailwindCSS", "Supabase"],
+    integrations: ["Supabase", "Instagram", "WhatsApp"],
+    tools: ["Figma", "Git"],
+  },
+  {
+    id: "resto-experience-web",
+    index: "02",
+    category: "Web Design & Development",
+    title: "The website of a restaurant marketing agency",
+    titleLines: ["The website of a", "restaurant marketing agency"],
+    productName: "Resto Experience Website",
+    role: "Web Designer & Product Engineer",
+    description:
+      "Design and development of restoexp.com, the agency's own website: its playbook, results, process and client stories, built in Next.js with GSAP motion. I also design the websites of the agency's restaurants and lead the team that builds them.",
+    overview: {
+      client: "Resto Experience",
+      sector: "Restaurants · Marketing agency",
+      about:
+        "Resto Experience is a restaurant marketing agency in Atlanta: social, SEO, content, paid ads, web and delivery for independent restaurants and multi-location groups, run by one team.",
+      work: "I designed and built the agency's website, and I design the websites of its restaurant clients while leading the team that builds them.",
+    },
+    cover: "/images/resto-web/cover.webp",
+    // Order matters: the mosaic deals even and odd entries to alternating rows.
+    mosaic: ["hero", "playbook", "numbers", "kitchen", "team", "process", "clients"].map(
+      (name) => `/images/resto-web/${name}.webp`,
+    ),
+    technologies: ["NextJS", "ReactJS", "TypeScript", "TailwindCSS", "GSAP"],
+    tools: ["Figma", "Git", "Vercel"],
+    links: [{ type: "website", href: "https://restoexp.com/", label: "Visit website" }],
+  },
+  {
+    id: "ristario",
+    index: "03",
     category: "Design & Development",
     title: "A free QR menu, priced in two currencies",
     titleLines: ["A free QR menu,", "priced in two currencies"],
@@ -62,7 +114,7 @@ export const WORKS: Work[] = [
   },
   {
     id: "move-the-chain",
-    index: "02",
+    index: "04",
     category: "UX/UI Design & Frontend Dev",
     title: "SaaS Platform",
     productName: "Move The Chain",
@@ -80,7 +132,7 @@ export const WORKS: Work[] = [
   },
   {
     id: "fundacion-pataro",
-    index: "03",
+    index: "05",
     category: "Design & Development",
     title: "Six health programs, one site built to be found",
     titleLines: ["Six health programs,", "one site built to be found"],
@@ -107,66 +159,6 @@ export const WORKS: Work[] = [
       { type: "website", href: "https://www.fundacionpatriciopataro.com/", label: "Visit website" },
     ],
     caseStudy: FUNDACION_PATARO,
-  },
-  {
-    id: "iacon",
-    index: "04",
-    category: "UX/UI Design",
-    title: "Landing Page Redesign",
-    productName: "IACON",
-    role: "UX/UI Designer",
-    description:
-      "Redesign of IACON's corporate landing page with modern aesthetics and stronger brand positioning. Created new visual assets, a refreshed type system, and a component-based layout system in Figma.",
-    cover: "/images/iacon.webp",
-    technologies: ["Figma", "Design System", "Branding"],
-    integrations: [],
-    tools: ["Figma", "FigJam", "Illustrator"],
-    links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", label: "Behance" }],
-  },
-  {
-    id: "smart-factory",
-    index: "05",
-    category: "UX/UI Design",
-    title: "Industrial Dashboard",
-    productName: "Smart Factory",
-    role: "UX/UI Designer",
-    description:
-      "Data-first dashboard design for factory floor operators to monitor production machinery in real time. Designed for high-density information display with a focus on clarity under stress conditions.",
-    cover: "/images/smart-f.webp",
-    technologies: ["Figma", "Dashboard Design", "Data Viz", "Design System"],
-    integrations: [],
-    tools: ["Figma", "FigJam"],
-    links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", label: "Behance" }],
-  },
-  {
-    id: "cc-webapp",
-    index: "06",
-    category: "UX/UI Design",
-    title: "Web Application",
-    productName: "Omnipad",
-    role: "UX/UI Designer",
-    description:
-      "Task management web app for call center teams. Designed end-to-end flows for scheduling, tracking, and managing client calls, validated with real call center agents before handoff.",
-    cover: "/images/omnipad.webp",
-    technologies: ["Figma", "UI Design", "Prototyping", "UX Research"],
-    integrations: [],
-    tools: ["Figma", "FigJam", "Maze", "Notion"],
-    links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", label: "Behance" }],
-  },
-  {
-    id: "psy-app",
-    index: "07",
-    category: "UX/UI Design",
-    title: "Mobile App — iOS",
-    productName: "Academic Project",
-    role: "UX/UI Designer",
-    description:
-      "Full Design Thinking process applied to an iOS application for psychologists. From discovery interviews and empathy maps to wireframes, high-fidelity prototypes, and usability testing.",
-    cover: "/images/therapia.webp",
-    technologies: ["Figma", "iOS Design", "Design System", "Prototyping"],
-    integrations: [],
-    tools: ["Figma", "FigJam", "Maze"],
-    links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", label: "Behance" }],
   },
 ];
 

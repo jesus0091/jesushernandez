@@ -75,7 +75,7 @@ export default async function PostPage({ params }: Props) {
         }}
       />
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-[1280px] px-6 pt-32 pb-24 md:px-8 md:pt-40">
+      <main id="main-content" className="mx-auto w-full max-w-[1440px] px-6 pt-32 pb-24 md:px-8 md:pt-40">
         <article className="mx-auto max-w-[720px]">
           <header className="flex flex-col gap-5">
             <Link

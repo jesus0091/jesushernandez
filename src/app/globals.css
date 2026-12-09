@@ -34,7 +34,7 @@
   --radius-xl: 16px;
   --radius-2xl: 24px;
   /* The three radii the site uses: big surfaces, controls inside them, small chips. */
-  --radius-card: 20px;
+  --radius-card: 28px;
   --radius-control: 12px;
   --radius-chip: 8px;
 
@@ -70,9 +70,9 @@
   --text-display: clamp(5rem, 4rem + 6vw, 9rem);
 
   /* ---------------- Font families ---------------- */
-  /* SF Pro where the system has it (Apple devices; it cannot be served as a
-     web font), Inter with its display optical size everywhere else. */
-  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Inter everywhere, served by next/font, so every device sees the same
+     type. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 

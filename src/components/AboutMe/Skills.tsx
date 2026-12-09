@@ -12,7 +12,7 @@ import SectionLabel from "../SectionLabel";
 import SkillLogos from "./SkillLogos";
 
 // Technical skill names stay as they are; only the category titles and the soft skills are translated.
-type Category = { key: "dev" | "design" | "soft"; skills: string[] };
+type Category = { key: "dev" | "seo" | "design" | "soft"; skills: string[] };
 
 // Kept current with what shows up in recent projects.
 const CATEGORIES: Category[] = [
@@ -24,8 +24,16 @@ const CATEGORIES: Category[] = [
       "React Native", "Expo",
       "Supabase", "PostgreSQL", "Prisma", "Drizzle", "Convex", "Redis",
       "Playwright", "Vitest", "Testing Library", "Zod", "Storybook", "Git",
-      "SEO", "Web Performance", "WCAG / ARIA",
+      "Web Performance", "WCAG / ARIA",
       "Claude API", "AI Prompting",
+    ],
+  },
+  {
+    key: "seo",
+    skills: [
+      "On-page SEO", "Technical SEO", "Off-page SEO", "Keyword Research", "Search Intent",
+      "Core Web Vitals", "Structured Data", "Sitemaps & Robots", "Hreflang",
+      "Link Building", "Local SEO", "AEO", "GEO / AI Search", "Google Search Console", "GA4",
     ],
   },
   {
@@ -122,9 +130,9 @@ export default function Skills() {
   }, [near]);
 
   return (
-    <section id="skills" ref={rootRef} className="relative pt-20 md:pt-28">
-      <div className="mx-auto w-full max-w-[1280px] px-6 md:px-8">
-        <div className="mb-10 md:mb-14 flex flex-col gap-3">
+    <section id="skills" ref={rootRef} className="relative pt-20 md:pt-24">
+      <div className="mx-auto w-full max-w-[1440px] px-6 md:px-8">
+        <div className="mb-8 md:mb-10 flex flex-col gap-3">
           <SectionLabel>{t("label")}</SectionLabel>
           <SectionHeading className="text-2xl sm:text-3xl md:text-6xl leading-tighter font-semibold tracking-title text-[var(--black)]">
             {t("heading")}
@@ -132,14 +140,14 @@ export default function Skills() {
         </div>
 
         {CATEGORIES.map((c) => (
-          <div key={c.key} data-row className="relative grid grid-cols-1 gap-3 py-6 md:grid-cols-12 md:gap-8 md:py-7">
+          <div key={c.key} data-row className="relative grid grid-cols-1 gap-3 py-5 md:py-4 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-8">
             <span data-line aria-hidden className="absolute inset-x-0 top-0 h-px origin-left bg-black/15" />
-            <h3 data-title className="text-2xl font-semibold tracking-title text-[var(--black)] md:col-span-3">
+            <h3 data-title className="text-2xl font-semibold tracking-title text-[var(--black)]">
               {t(c.key)}
             </h3>
             {/* Square-ish tags, not pills: the site's buttons are pills, so the
                 shape keeps skills from reading as clickable. */}
-            <ul className="flex flex-wrap content-start gap-x-2 gap-y-1.5 md:col-span-9">
+            <ul className="flex flex-wrap content-start gap-x-2 gap-y-1.5">
               {c.skills.map((s) => {
                 const label = c.key === "soft" ? t(`softItems.${s}`) : s;
                 return (

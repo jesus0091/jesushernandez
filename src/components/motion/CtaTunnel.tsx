@@ -68,7 +68,7 @@ export default function CtaTunnel({
 
   if (!animated) {
     return (
-      <section className={`max-w-[1280px] mx-auto w-full px-6 md:px-8 pb-8 ${still ? "" : "pt-16"}`}>
+      <section className={`max-w-[1440px] mx-auto w-full px-6 md:px-8 pb-8 ${still ? "" : "pt-16"}`}>
         <div
           ref={cardRef}
           className="relative overflow-hidden rounded-card bg-[#01020c] py-8 md:py-10"

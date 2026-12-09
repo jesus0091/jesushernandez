@@ -24,7 +24,7 @@ export default async function HomeServices() {
   return (
     // Opaque, above the section before it: it slides over "What sets me apart".
     <section id="services" data-covers-quote className="grain-surface relative z-10 w-full pt-28 pb-12 md:pt-32 md:pb-20">
-      <div className="mx-auto w-full max-w-[1280px] px-6 md:px-8">
+      <div className="mx-auto w-full max-w-[1440px] px-6 md:px-8">
         <div className="flex flex-col gap-2">
           <SectionLabel className="mb-1">{t("label")}</SectionLabel>
           <SectionHeading className="max-w-3xl text-2xl sm:text-3xl md:text-6xl leading-tighter text-[var(--black)] font-semibold tracking-title">

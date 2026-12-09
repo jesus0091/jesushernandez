@@ -166,7 +166,7 @@ export default async function LocaleLayout({
         {/* Server-only page copy stays out of the hydration payload. Keep the
             namespaces used by client components, including the error boundary. */}
         <NextIntlClientProvider messages={Object.fromEntries(
-          ["nav", "footer", "tunnel", "home", "wsma", "skills", "projects", "about", "error"]
+          ["nav", "footer", "tunnel", "home", "wsma", "skills", "projects", "about", "experience", "error"]
             .map((namespace) => [namespace, (locale === "es" ? es : en)[namespace as keyof typeof en]]),
         )}>
           <SmoothScroll />

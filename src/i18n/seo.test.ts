@@ -43,7 +43,7 @@ describe("seo", () => {
     expect(robotsFor("/blog", "es")).toBeUndefined();
     expect(robotsFor("/blog/gsap-scrolltrigger-nextjs-app-router", "en")).toEqual({ index: false, follow: true });
     expect(robotsFor("/works/ristario", "en")).toBeUndefined();
-    expect(robotsFor("/works/iacon", "en")).toEqual({ index: false, follow: true });
+    expect(robotsFor("/works/move-the-chain", "en")).toEqual({ index: false, follow: true });
   });
 
   it("only declares reciprocal hreflang between registered versions", () => {

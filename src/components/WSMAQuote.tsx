@@ -283,7 +283,7 @@ export default function WSMAQuote() {
 
         <div
           ref={extrasRef}
-          className="relative z-[41] mx-auto max-w-[1280px] px-6 md:px-8 flex flex-col items-center text-center gap-4"
+          className="relative z-[41] mx-auto max-w-[1440px] px-6 md:px-8 flex flex-col items-center text-center gap-4"
         >
           <SectionLabel align="center" animate="none" surface="dark">{t("label")}</SectionLabel>
 

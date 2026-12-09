@@ -67,7 +67,7 @@ export default function SectionLabel({
       <span className="overflow-clip">
         <span
           data-label-text
-          className={`block text-xs md:text-sm font-mono font-medium uppercase tracking-[0.08em] ${text}`}
+          className={`block text-sm md:text-base font-mono font-medium uppercase tracking-[0.08em] ${text}`}
         >
           {children}
         </span>

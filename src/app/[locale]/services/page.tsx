@@ -76,7 +76,7 @@ export default async function ServicesPage({ params }: Props) {
         }}
       />
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-[1280px] px-6 pb-24 md:px-8">
+      <main id="main-content" className="mx-auto w-full max-w-[1440px] px-6 pb-24 md:px-8">
         <ServicesHero label={t("label")} title={t("title")} line={t("heroLine")} />
 
         <ul className="border-b border-[var(--color-line-1)]">

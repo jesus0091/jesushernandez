@@ -14,11 +14,11 @@ function flatten(tree: Tree, prefix = ""): [string, string][] {
 describe("messages", () => {
   it("en and es have exactly the same keys", () => {
     const keys = (t: Tree) => flatten(t).map(([k]) => k).sort();
-    expect(keys(es as Tree)).toEqual(keys(en as Tree));
+    expect(keys(es as unknown as Tree)).toEqual(keys(en as unknown as Tree));
   });
 
   it("no es value is empty", () => {
-    const empty = flatten(es as Tree).filter(([, v]) => v.trim() === "").map(([k]) => k);
+    const empty = flatten(es as unknown as Tree).filter(([, v]) => v.trim() === "").map(([k]) => k);
     expect(empty).toEqual([]);
   });
 });

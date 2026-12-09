@@ -18,6 +18,8 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // The Remotion reel is its own project with its own dependencies.
+      "reel/**",
     ],
   },
 ];

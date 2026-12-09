@@ -44,7 +44,7 @@ export default function HomePage() {
         "
       >
         {/* As on a project page: the intro sits low on the first screen, the wall closes it. */}
-        <div ref={contentRef} className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-start gap-2 px-6 text-left md:px-8">
+        <div ref={contentRef} className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-start gap-2 px-6 text-left md:px-8">
           <p className="mt-auto font-mono text-sm uppercase md:text-base text-[var(--color-accent-ink)]">
             {t("greeting")}
           </p>

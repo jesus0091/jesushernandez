@@ -17,7 +17,6 @@ import { getWorkById } from "@/data/works";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useIsMobile } from "@/app/utils/useIsMobile";
 
-type Mode = "solo" | "collab";
 type Category = "frontend" | "design";
 
 export type LinkOut = {
@@ -33,18 +32,32 @@ export type Project = {
   cover: string;
   mosaic?: string[];
   category: Category;
-  mode: Mode;
   links?: LinkOut[];
 };
 
 const PROJECTS: Project[] = [
+  {
+    id: "resto-experience-platform",
+    productName: "Resto Experience Platform",
+    stack: ["NextJS", "ReactJS", "TypeScript", "TailwindCSS", "Supabase", "AI Agents"],
+    cover: "/images/resto-platform/cover.webp",
+    mosaic: getWorkById("resto-experience-platform")?.mosaic,
+    category: "frontend",
+  },
+  {
+    id: "resto-experience-web",
+    productName: "Resto Experience Website",
+    stack: ["Figma", "NextJS", "ReactJS", "TypeScript", "TailwindCSS", "GSAP"],
+    cover: "/images/resto-web/cover.webp",
+    mosaic: getWorkById("resto-experience-web")?.mosaic,
+    category: "frontend",
+  },
   {
     id: "ristario",
     productName: "Ristario",
     stack: ["Figma", "ReactJS", "NextJS", "TypeScript", "TailwindCSS", "Design System", "Branding"],
     cover: "/images/linkedin.webp",
     category: "frontend",
-    mode: "solo",
     links: [
       { type: "behance", href: "https://www.behance.net/devjesushernandez", icon: <BehanceLogo /> },
       { type: "github", href: "#", icon: <GithubLogo /> },
@@ -56,7 +69,6 @@ const PROJECTS: Project[] = [
     stack: ["ReactJS", "NextJS", "TypeScript", "TailwindCSS", "Figma", "Design System", "UX Research"],
     cover: "/images/mtc-design.webp",
     category: "design",
-    mode: "collab",
     links: [
       { type: "github", href: "#", icon: <GithubLogo /> },
       { type: "behance", href: "https://www.behance.net/devjesushernandez", icon: <BehanceLogo /> },
@@ -69,43 +81,6 @@ const PROJECTS: Project[] = [
     cover: "/images/Banner-10.webp",
     mosaic: getWorkById("fundacion-pataro")?.mosaic,
     category: "design",
-    mode: "solo",
-    links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", icon: <BehanceLogo /> }],
-  },
-  {
-    id: "iacon",
-    productName: "IACON",
-    stack: ["Figma", "Figma Design", "FigJam", "Design System", "Branding"],
-    cover: "/images/iacon.webp",
-    category: "design",
-    mode: "solo",
-    links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", icon: <BehanceLogo /> }],
-  },
-  {
-    id: "smart-factory",
-    productName: "Smart Factory",
-    stack: ["Figma", "UX Design", "Prototyping", "Design System", "Branding"],
-    cover: "/images/smart-f.webp",
-    category: "design",
-    mode: "solo",
-    links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", icon: <BehanceLogo /> }],
-  },
-  {
-    id: "cc-webapp",
-    productName: "Omnipad",
-    stack: ["Figma", "Figma Design", "Design System", "Prototyping", "UX Research", "UI Design"],
-    cover: "/images/omnipad.webp",
-    category: "design",
-    mode: "solo",
-    links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", icon: <BehanceLogo /> }],
-  },
-  {
-    id: "psy-app",
-    productName: "Academic Project",
-    stack: ["Figma", "Figma Design", "Design System", "iOS", "Prototyping", "UX Research", "Design Thinking"],
-    cover: "/images/therapia.webp",
-    category: "design",
-    mode: "solo",
     links: [{ type: "behance", href: "https://www.behance.net/devjesushernandez", icon: <BehanceLogo /> }],
   },
 ];
@@ -309,7 +284,7 @@ export default function LatestProjects() {
       className="grain-surface z-10 w-full pt-28 pb-24 md:py-32"
     >
       {/* Header inside container */}
-      <div className="mx-auto max-w-[1280px] w-full px-6 md:px-8">
+      <div className="mx-auto max-w-[1440px] w-full px-6 md:px-8">
         <div ref={headerRef} className="flex items-end justify-between gap-4">
           <div className="flex flex-col gap-2">
             {/* Anchor to measure left offset for full-bleed carousel */}
@@ -348,7 +323,7 @@ export default function LatestProjects() {
             pinned viewport, so it stays while the cards scroll by. */}
         <p
           data-caption
-          className={`mx-auto max-w-[1280px] w-full md:px-8 mt-1 mb-6 md:mb-8 flex items-center gap-2.5 font-sans text-lg md:text-xl leading-none font-medium tracking-[-0.01em] text-[var(--color-ink-3)] ${scrollDriven ? "px-6" : ""}`}
+          className={`mx-auto max-w-[1440px] w-full md:px-8 mt-1 mb-6 md:mb-8 flex items-center gap-2.5 font-sans text-lg md:text-xl leading-none font-medium tracking-[-0.01em] text-[var(--color-ink-3)] ${scrollDriven ? "px-6" : ""}`}
         >
           <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" aria-hidden />
           {t("caption", { count: LATEST.length })}
@@ -374,7 +349,7 @@ export default function LatestProjects() {
         </div>
 
         {/* Progress — inside the pinned viewport so it stays with the cards */}
-        <div className={`mx-auto max-w-[1280px] w-full md:px-8 mt-8 flex items-center ${scrollDriven ? "px-6" : ""}`}>
+        <div className={`mx-auto max-w-[1440px] w-full md:px-8 mt-8 flex items-center ${scrollDriven ? "px-6" : ""}`}>
           <div className="relative h-px flex-1 overflow-hidden bg-[var(--color-line-2)]">
             <div
               ref={progressRef}
@@ -388,7 +363,7 @@ export default function LatestProjects() {
         {scrollDriven && (
           <div
             ref={phrasesRef}
-            className="mx-auto max-w-[1280px] w-full px-6 md:px-8 mt-8 md:mt-10 flex flex-col items-start md:flex-row md:items-end justify-between gap-6"
+            className="mx-auto max-w-[1440px] w-full px-6 md:px-8 mt-8 md:mt-10 flex flex-col items-start md:flex-row md:items-end justify-between gap-6"
           >
             <div className="grid w-full md:w-auto text-base md:text-lg font-medium text-[var(--muted)]">
               {phraseTexts.map((text, i) => {
@@ -428,7 +403,7 @@ export default function LatestProjects() {
 
       {/* Footer — texto + CTA (reduced motion; the scroll ride ends on its own CTA) */}
       {!scrollDriven && (
-        <div className="mx-auto max-w-[1280px] w-full px-6 md:px-8 mt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="mx-auto max-w-[1440px] w-full px-6 md:px-8 mt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <ScrubWords className="text-sm md:text-lg font-medium text-[var(--muted)] max-w-md">
             <BookOpenText aria-hidden size={20} className={`${phraseIconClass} text-[var(--orange)]`} />
             {phraseTexts[phraseTexts.length - 1]}

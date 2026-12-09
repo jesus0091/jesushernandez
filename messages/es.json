@@ -86,14 +86,71 @@
   },
   "about": {
     "label": "Sobre mí",
-    "heading": "La mente creativa detrás del código",
-    "cta": "Mira mi trabajo",
-    "body": "Soy <b>Product Engineer & Designer</b> en <b>Buenos Aires, Argentina,</b> y construyo <b>productos con IA.</b> Combino <b>diseño y desarrollo</b> en un solo perfil, lo que significa que puedo llevar un producto del <b>concepto a una interfaz pulida</b> sin perder coherencia en el camino. Me importan mucho los <b>detalles:</b> el <b>espaciado</b> correcto, la <b>interacción</b> correcta, las palabras correctas. Así construyo <b>productos digitales</b> que se sienten tan bien como funcionan."
+    "lead": "Me apasiona crear experiencias digitales que transmitan calidad en cada interacción.",
+    "body": "Disfruto combinar diseño y código, construir productos de principio a fin y cuidar cada detalle para que el resultado sea tan atractivo visualmente como agradable de usar.",
+    "facts": [
+      {
+        "term": "Experiencia",
+        "value": "5+ años"
+      },
+      {
+        "term": "Base",
+        "value": "Buenos Aires"
+      },
+      {
+        "term": "Perfil",
+        "value": "Diseño + código"
+      },
+      {
+        "term": "Idiomas",
+        "value": "EN / ES"
+      }
+    ]
+  },
+  "experience": {
+    "label": "Últimas 3 experiencias",
+    "heading": "Para quién he trabajado",
+    "lead": "Producto, diseño y código en el mismo equipo. A veces, en la misma persona.",
+    "jobs": [
+      {
+        "company": "Resto Experience",
+        "role": "Product Engineer & Web Designer",
+        "entries": [
+          {
+            "title": "Las plataformas.",
+            "body": "Construí desde cero la plataforma interna de la agencia, con agentes de IA para Instagram y WhatsApp, y lidero el desarrollo de un SaaS para restaurantes."
+          },
+          {
+            "title": "Las webs.",
+            "body": "Diseño webs para restaurantes en EE. UU. y lidero el equipo que las construye."
+          }
+        ]
+      },
+      {
+        "company": "KoolUncle",
+        "role": "Diseño y desarrollo",
+        "entries": [
+          {
+            "body": "OneUp, un juego para móvil: diseñé la experiencia y la interfaz, y desarrollé la app."
+          }
+        ]
+      },
+      {
+        "company": "Move The Chain",
+        "role": "Senior Frontend Developer",
+        "entries": [
+          {
+            "body": "Desarrollé el frontend de un SaaS para la web, Microsoft Teams y Slack, con un sistema de componentes accesible."
+          }
+        ]
+      }
+    ]
   },
   "skills": {
     "label": "Habilidades",
     "heading": "Lo que aporto.",
     "dev": "Desarrollo",
+    "seo": "SEO y posicionamiento",
     "design": "Diseño",
     "soft": "Interpersonales",
     "softItems": {
@@ -123,8 +180,6 @@
     "subtitle": "Lo más destacado de proyectos colaborativos e individuales que moldearon mi experiencia.",
     "viewAll": "Ver proyectos",
     "caption": "Los {count} más recientes",
-    "solo": "Individual",
-    "collab": "Colaborativo",
     "openAria": "Abrir {name} — {role}",
     "coverAlt": "Portada de {title}",
     "phrases": [
@@ -134,6 +189,16 @@
       "Cada proyecto es una historia, del brief al lanzamiento, del diseño al código."
     ],
     "items": {
+      "resto-experience-platform": {
+        "title": "Plataforma interna",
+        "role": "Product Engineer",
+        "summary": "La plataforma interna de la agencia, construida desde cero: gestión de clientes, redes sociales, reportes, delivery y reputación, con agentes de IA para Instagram y WhatsApp."
+      },
+      "resto-experience-web": {
+        "title": "Web de la agencia",
+        "role": "Web Designer & Product Engineer",
+        "summary": "Diseño y desarrollo de restoexp.com, la web de una agencia de marketing para restaurantes: su método, resultados, proceso e historias de clientes."
+      },
       "ristario": {
         "title": "Diseño y desarrollo de sitio web",
         "role": "Product Engineer & Designer",
@@ -148,26 +213,6 @@
         "title": "Diseño del sitio web de una fundación",
         "role": "UX/UI Designer & Developer",
         "summary": "Diseño UX/UI completo del sitio web de Fundación Pataro. Centrado en la accesibilidad, la experiencia de usuario y la identidad visual para comunicar con eficacia la misión de la fundación."
-      },
-      "iacon": {
-        "title": "Rediseño de landing page",
-        "role": "UX/UI Designer",
-        "summary": "Rediseño de la landing page corporativa de IACON en Figma, junto con nuevos recursos visuales y elementos de marca para fortalecer la identidad digital de la empresa."
-      },
-      "smart-factory": {
-        "title": "Dashboard web",
-        "role": "UX/UI Designer",
-        "summary": "Diseño de un dashboard industrial que usan los operarios de una fábrica para monitorear y controlar la maquinaria de producción. Proyecto creado desde cero con una interfaz centrada en los datos."
-      },
-      "cc-webapp": {
-        "title": "Aplicación web",
-        "role": "UX/UI Designer",
-        "summary": "Aplicación web de gestión de tareas para call centers. Los usuarios pueden programar, gestionar y hacer seguimiento de las llamadas con clientes. Flujos, wireframes y prototipo visual."
-      },
-      "psy-app": {
-        "title": "App móvil",
-        "role": "UX/UI Designer",
-        "summary": "Proyecto integral de UX/UI para una app de iOS pensada para psicólogos. Desarrollado desde cero con todo el proceso de Design Thinking, investigación y pruebas."
       }
     }
   },

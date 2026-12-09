@@ -485,7 +485,7 @@ export default function Footer({
       <div data-footer-inner>
       {/* Cuerpo */}
       <div className="z-10 flex flex-col pt-24">
-        <div className="w-full max-w-[1280px] mx-auto px-6 md:px-8">
+        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-8">
           <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10">
             <div data-footer-col className="col-span-2 md:col-span-5">
               <p className="text-base text-[var(--color-ink-3)] leading-relaxed max-w-sm">
@@ -548,7 +548,7 @@ export default function Footer({
         </div>
 
         {/* Wordmark: sized to fill the container, letters rise in with scroll */}
-        <div className="mt-16 md:mt-24 w-full max-w-[1280px] mx-auto px-6 md:px-8">
+        <div className="mt-16 md:mt-24 w-full max-w-[1440px] mx-auto px-6 md:px-8">
           <div ref={wordmarkBoxRef} className="overflow-hidden pt-[0.1em]">
             {/* Decorative: the name is read in the copyright line below. */}
             <p
@@ -563,7 +563,7 @@ export default function Footer({
 
         <div
           data-footer-col
-          className="w-full flex flex-col-reverse pb-24 md:pb-8 max-w-[1280px] mx-auto px-6 md:px-8 sm:flex-row items-center justify-between gap-3 pt-5 relative before:absolute before:top-0 before:inset-x-6 md:before:inset-x-8 before:h-px before:bg-black/15"
+          className="w-full flex flex-col-reverse pb-24 md:pb-8 max-w-[1440px] mx-auto px-6 md:px-8 sm:flex-row items-center justify-between gap-3 pt-5 relative before:absolute before:top-0 before:inset-x-6 md:before:inset-x-8 before:h-px before:bg-black/15"
         >
           <p className="text-sm text-center text-[var(--color-ink-3)]">
             © {year} Jesús Hernández. {t("copyright")}
