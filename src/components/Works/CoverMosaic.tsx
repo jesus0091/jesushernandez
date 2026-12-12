@@ -40,7 +40,7 @@ export default function CoverMosaic({
     });
   }
 
-  // Neighbouring rows never share an image (see WorksWall).
+  // Neighbouring rows never share an image: each takes half of the tiles.
   const pools = [tiles.filter((_, i) => i % 2 === 0), tiles.filter((_, i) => i % 2 === 1)];
 
   return (
