@@ -18,9 +18,18 @@ const HERO_WORDS = ["Engineer", "Designer"];
 // Every project's screens, interleaved so both row pools mix covers and Pataro screens.
 const WALL = ["omnipad", "iacon", "mtc-design", "therapia", "smart-f", "Banner-10", "linkedin"];
 const PATARO = ["hero", "purpose", "training", "impact", "audience", "research", "mission"];
+// The latest projects' card covers, one after each pair so they spread over both pools.
+const LATEST = [
+  "/images/resto-platform/platform-cover-card.webp",
+  "/images/oneup/card-cover.webp",
+  "/images/resto-web/card-cover.webp",
+  "/images/ristario/card-cover.webp",
+  "/images/move-the-chain/card-cover.webp",
+];
 const HERO_MOSAIC = WALL.flatMap((name, i) => [
   `/images/wall/color/${name}.webp`,
   `/images/pataro/${PATARO[i]}.webp`,
+  ...(LATEST[i] ? [LATEST[i]] : []),
 ]);
 
 export default function HomePage() {

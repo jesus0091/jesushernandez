@@ -86,6 +86,7 @@ export default function Footer({
   const ctaBtnRef = useRef<HTMLAnchorElement | null>(null);
   const wordmarkRef = useRef<HTMLParagraphElement | null>(null);
   const wordmarkBoxRef = useRef<HTMLDivElement | null>(null);
+  const wordmarkDevRef = useRef<HTMLSpanElement | null>(null);
 
   const [localTime, setLocalTime] = useState<string | null>(null);
 
@@ -272,7 +273,8 @@ export default function Footer({
   useEffect(() => {
     const text = wordmarkRef.current;
     const box = wordmarkBoxRef.current;
-    if (!text || !box) return;
+    const dev = wordmarkDevRef.current;
+    if (!text || !box || !dev) return;
 
     let split: SplitText | null = null;
 
@@ -322,13 +324,20 @@ export default function Footer({
     const fit = () => {
       if (box.clientWidth === lastWidth) return;
       lastWidth = box.clientWidth;
-      text.style.fontSize = "100px";
+      // "dev" is a share of the name's size: larger on phones so it stays legible.
+      const devRatio = box.clientWidth < 640 ? 0.34 : 0.24;
+      const setSize = (px: number) => {
+        text.style.fontSize = `${px}px`;
+        dev.style.fontSize = `${px * devRatio}px`;
+        dev.style.marginLeft = `${px * 0.1}px`;
+      };
+      setSize(100);
       // The negative tracking also follows the last letter, so the line's box
       // ends before the last glyph's ink: fit the ink (plus a hair for the
       // glyph's own overhang), or the box clips the final letter.
       const tracking = Math.min(0, parseFloat(getComputedStyle(text).letterSpacing) || 0);
-      const w = text.offsetWidth - tracking + 2;
-      if (w) text.style.fontSize = `${(100 * box.clientWidth) / w}px`;
+      const w = text.offsetWidth - tracking + 2 + 10 + dev.offsetWidth;
+      if (w) setSize((100 * box.clientWidth) / w);
       paint();
       // Refreshing every trigger is the costliest step of loading the page,
       // so only do it when the size changed. The first fit only moves the
@@ -354,7 +363,7 @@ export default function Footer({
       split = SplitText.create(text, { type: "chars", aria: "none" });
       // Char boxes are only 0.8em tall (leading-[0.8]) but glyphs + accents
       // reach ~1em above the baseline, so push well past the box to hide them.
-      tween = gsap.from(split.chars, {
+      tween = gsap.from([...split.chars, dev], {
         yPercent: 180,
         ease: "none",
         stagger: 0.06,
@@ -552,7 +561,7 @@ export default function Footer({
 
         {/* Wordmark: sized to fill the container, letters rise in with scroll */}
         <div className="mt-16 md:mt-24 w-full max-w-[1440px] mx-auto px-6 md:px-8">
-          <div ref={wordmarkBoxRef} className="overflow-hidden pt-[0.1em]">
+          <div ref={wordmarkBoxRef} className="overflow-hidden whitespace-nowrap pt-[0.1em]">
             {/* Decorative: the name is read in the copyright line below. */}
             <p
               ref={wordmarkRef}
@@ -561,6 +570,16 @@ export default function Footer({
             >
               Jesús Hernández
             </p>
+            {/* "dev" as a small exponent beside the name, its top level with
+                the capitals. Kept out of the name so SplitText leaves it whole;
+                fit() sizes the two together. */}
+            <span
+              ref={wordmarkDevRef}
+              aria-hidden
+              className="inline-block align-top whitespace-nowrap font-semibold tracking-[-0.03em] leading-[0.8] text-[var(--color-accent-ink)]"
+            >
+              dev
+            </span>
           </div>
         </div>
 
