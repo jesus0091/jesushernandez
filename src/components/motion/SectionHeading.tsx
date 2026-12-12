@@ -42,12 +42,13 @@ export default function SectionHeading({ children, as: Tag = "h2", className = "
           marginTop: (i: number): string => (i === 0 ? "-0.1em" : "0em"),
           marginBottom: (i: number): string => (i === last ? "-0.2em" : "-0.3em"),
         });
+        // Scrubbed: the lines rise as the heading scrolls in and sink back
+        // when it scrolls out below.
         return gsap.from(self.lines, {
           yPercent: 130,
-          duration: 0.9,
           stagger: 0.1,
-          ease: "power4.out",
-          scrollTrigger: { trigger: root, start: "top 85%", once: true },
+          ease: "power3.out",
+          scrollTrigger: { trigger: root, start: "top 92%", end: "top 62%", scrub: 0.6 },
         });
       },
     });

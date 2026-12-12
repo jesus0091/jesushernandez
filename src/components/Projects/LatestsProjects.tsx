@@ -53,6 +53,13 @@ const PROJECTS: Project[] = [
     category: "frontend",
   },
   {
+    id: "oneup-puzzles",
+    productName: "OneUp Puzzles",
+    stack: ["React Native", "Expo", "ReactJS", "TypeScript", "Zustand", "Web Workers"],
+    cover: "/images/oneup/cover.webp",
+    category: "frontend",
+  },
+  {
     id: "ristario",
     productName: "Ristario",
     stack: ["Figma", "ReactJS", "NextJS", "TypeScript", "TailwindCSS", "Design System", "Branding"],
@@ -261,16 +268,18 @@ export default function LatestProjects() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
+      // Scrubbed: the subtitle rises in with the heading and goes back out
+      // when the section scrolls away below.
       const subtitle = headerRef.current?.querySelector<HTMLElement>("p:last-child");
-
-      if (subtitle) gsap.set(subtitle, { autoAlpha: 0, y: 16 });
-
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
-      });
-
-      if (subtitle) tl.to(subtitle, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.25);
+      if (subtitle)
+        gsap.fromTo(
+          subtitle,
+          { autoAlpha: 0, y: 24 },
+          {
+            autoAlpha: 1, y: 0, ease: "power2.out",
+            scrollTrigger: { trigger: headerRef.current, start: "top 88%", end: "top 58%", scrub: 0.6 },
+          }
+        );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -292,8 +301,9 @@ export default function LatestProjects() {
             <SectionLabel className="mb-1">{t("label")}</SectionLabel>
             {/* Not a link: "View all works" beside it already goes there. */}
             <div className="max-w-3xl">
-              <SectionHeading className="text-2xl sm:text-3xl md:text-6xl leading-tighter text-[var(--black)] font-semibold tracking-title">
-                {t("headingTop")}
+              <SectionHeading className="text-2xl sm:text-3xl md:text-6xl leading-[0.98] text-[var(--black)] font-light tracking-[-0.035em]">
+                {/* Heavy first line, light second: the same two weights as the other headings. */}
+                <b className="font-black">{t("headingTop")}</b>
                 <br />
                 {t("headingBottom")}
               </SectionHeading>

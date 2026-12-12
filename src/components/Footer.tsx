@@ -522,8 +522,11 @@ export default function Footer({
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex items-center gap-1 text-base text-[var(--color-ink-3)] hover:text-[var(--color-ink-1)] transition-colors"
+                      className="group inline-flex items-center gap-2.5 text-base text-[var(--color-ink-3)] hover:text-[var(--color-ink-1)] transition-colors"
                     >
+                      <span aria-hidden className="grid size-5 place-items-center [&_svg]:size-5">
+                        {s.icon}
+                      </span>
                       {s.label}
                       <ArrowUpRight
                         size={14}

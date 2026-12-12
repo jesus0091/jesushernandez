@@ -109,11 +109,15 @@
   },
   "experience": {
     "label": "Last 3 experiences",
-    "heading": "Who I've worked for",
+    "heading": "<b>Who I've</b> worked for",
     "lead": "Product, design and code on the same team. Sometimes in the same person.",
+    "open": "See what I did at {company}",
+    "close": "Close",
+    "current": "Present",
     "jobs": [
       {
         "company": "Resto Experience",
+        "current": true,
         "role": "Product Engineer & Web Designer",
         "entries": [
           {
@@ -148,22 +152,10 @@
   },
   "skills": {
     "label": "Skills",
-    "heading": "What I bring to the table.",
+    "heading": "<b>What I bring</b> to the table.",
     "dev": "Development",
     "seo": "SEO & Search",
-    "design": "Design",
-    "soft": "Soft Skills",
-    "softItems": {
-      "communication": "Communication",
-      "teamwork": "Teamwork",
-      "problemSolving": "Problem Solving",
-      "empathy": "Empathy",
-      "ownership": "Ownership",
-      "mentoring": "Mentoring",
-      "adaptability": "Adaptability",
-      "criticalThinking": "Critical Thinking",
-      "selfManagement": "Self-management"
-    }
+    "design": "Design"
   },
   "wsma": {
     "label": "What sets me apart",
@@ -198,6 +190,11 @@
         "title": "Agency Website",
         "role": "Web Designer & Product Engineer",
         "summary": "Design and development of restoexp.com, the website of a restaurant marketing agency: its playbook, results, process and client stories."
+      },
+      "oneup-puzzles": {
+        "title": "Puzzle Game",
+        "role": "Design & Development",
+        "summary": "OneUp, a logic puzzle game: I designed the experience and the interface, built the mobile app, and built the web app to play, edit, solve step by step and generate puzzles."
       },
       "ristario": {
         "title": "Website Design & Development",
@@ -310,7 +307,7 @@
   },
   "homeServices": {
     "label": "Services",
-    "heading": "How I can help",
+    "heading": "<b>How I can</b> help",
     "subtitle": "Websites, web apps and mobile apps, designed and built by the same person, with AI where it helps."
   },
   "services": {

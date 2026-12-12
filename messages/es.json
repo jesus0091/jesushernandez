@@ -109,11 +109,15 @@
   },
   "experience": {
     "label": "Últimas 3 experiencias",
-    "heading": "Para quién he trabajado",
+    "heading": "<b>Para quién</b> he trabajado",
     "lead": "Producto, diseño y código en el mismo equipo. A veces, en la misma persona.",
+    "open": "Ver qué hice en {company}",
+    "close": "Cerrar",
+    "current": "Actualidad",
     "jobs": [
       {
         "company": "Resto Experience",
+        "current": true,
         "role": "Product Engineer & Web Designer",
         "entries": [
           {
@@ -148,22 +152,10 @@
   },
   "skills": {
     "label": "Habilidades",
-    "heading": "Lo que aporto.",
+    "heading": "<b>Lo que</b> aporto.",
     "dev": "Desarrollo",
     "seo": "SEO y posicionamiento",
-    "design": "Diseño",
-    "soft": "Interpersonales",
-    "softItems": {
-      "communication": "Comunicación",
-      "teamwork": "Trabajo en equipo",
-      "problemSolving": "Resolución de problemas",
-      "empathy": "Empatía",
-      "ownership": "Responsabilidad",
-      "mentoring": "Mentoría",
-      "adaptability": "Adaptabilidad",
-      "criticalThinking": "Pensamiento crítico",
-      "selfManagement": "Autogestión"
-    }
+    "design": "Diseño"
   },
   "wsma": {
     "label": "Lo que me distingue",
@@ -198,6 +190,11 @@
         "title": "Web de la agencia",
         "role": "Web Designer & Product Engineer",
         "summary": "Diseño y desarrollo de restoexp.com, la web de una agencia de marketing para restaurantes: su método, resultados, proceso e historias de clientes."
+      },
+      "oneup-puzzles": {
+        "title": "Juego de puzzles",
+        "role": "Diseño y desarrollo",
+        "summary": "OneUp, un juego de puzzles de lógica: diseñé la experiencia y la interfaz, construí la app móvil y la web para jugar, editar, resolver paso a paso y generar puzzles."
       },
       "ristario": {
         "title": "Diseño y desarrollo de sitio web",
@@ -310,7 +307,7 @@
   },
   "homeServices": {
     "label": "Servicios",
-    "heading": "Cómo puedo ayudarte",
+    "heading": "<b>Cómo puedo</b> ayudarte",
     "subtitle": "Sitios web, aplicaciones web y apps móviles, diseñados y construidos por la misma persona, con IA donde suma."
   },
   "services": {

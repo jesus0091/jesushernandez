@@ -9,6 +9,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 
 import Analytics from "@/components/Analytics";
 import BrowserTint from "@/components/BrowserTint";
+import ButtonShine from "@/components/motion/ButtonShine";
 import IntroOverlay from "@/components/motion/IntroOverlay";
 import PageTransition from "@/components/motion/PageTransition";
 import SmoothScroll from "@/components/motion/SmoothScroll";
@@ -171,6 +172,7 @@ export default async function LocaleLayout({
         )}>
           <SmoothScroll />
           <UiSounds />
+          <ButtonShine />
           <IntroOverlay />
           <PageTransition pageNames={{ en: en.transition.pages, es: es.transition.pages }} />
 

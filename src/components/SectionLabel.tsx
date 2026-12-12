@@ -11,7 +11,7 @@ type SectionLabelProps = {
   /** What it sits on: the accent is darkened on light surfaces to keep 4.5:1. */
   surface?: "light" | "dark";
   /**
-   * "scroll" reveals itself once when it enters the viewport. "none" leaves it
+   * "scroll" reveals itself as it scrolls into view, and hides again as it scrolls back out. "none" leaves it
    * to a parent timeline, which drives [data-label-text] (see LABEL_FROM / LABEL_TO).
    */
   animate?: "scroll" | "none";
@@ -46,12 +46,12 @@ export default function SectionLabel({
     const gsap = setupGsap();
 
     const ctx = gsap.context(() => {
-      // Same curve as SectionHeading, so label and title read as one move.
+      // Scrubbed over the same stretch as SectionHeading, so label and
+      // title read as one move, forward and back.
       gsap.from("[data-label-text]", {
         ...LABEL_FROM.text,
-        duration: 0.8,
-        ease: "power4.out",
-        scrollTrigger: { trigger: root, start: "top 85%", once: true },
+        ease: "power3.out",
+        scrollTrigger: { trigger: root, start: "top 92%", end: "top 66%", scrub: 0.6 },
       });
     }, root);
 

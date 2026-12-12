@@ -27,8 +27,8 @@ export default async function HomeServices() {
       <div className="mx-auto w-full max-w-[1440px] px-6 md:px-8">
         <div className="flex flex-col gap-2">
           <SectionLabel className="mb-1">{t("label")}</SectionLabel>
-          <SectionHeading className="max-w-3xl text-2xl sm:text-3xl md:text-6xl leading-tighter text-[var(--black)] font-semibold tracking-title">
-            {t("heading")}
+          <SectionHeading className="max-w-3xl text-2xl sm:text-3xl md:text-6xl leading-[0.98] text-[var(--black)] font-light tracking-[-0.035em]">
+            {t.rich("heading", { b: (chunks) => <b className="font-black">{chunks}</b> })}
           </SectionHeading>
           <p className="mt-1 max-w-xl text-sm md:text-lg font-medium text-[var(--muted)] text-pretty">{t("subtitle")}</p>
         </div>

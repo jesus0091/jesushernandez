@@ -5,8 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { useNearViewport } from "@/components/motion/useNearViewport";
-import { isTouchScreen, prefersReducedMotion, setupGsap } from "@/lib/motion";
-import { CustomEase } from "gsap/CustomEase";
+import { prefersReducedMotion, setupGsap } from "@/lib/motion";
 import { useRecede } from "../motion/useRecede";
 import SectionLabel from "../SectionLabel";
 
@@ -27,8 +26,14 @@ export default function AboutText() {
   useRecede(sectionRef, contentRef);
 
   const facts = t.raw("facts") as Fact[];
-  const lead = t("lead").split(" ");
-  const body = t("body").split(" ");
+  // Each word is its own inline block (for the entrance), which text-wrap can't
+  // balance; glue the last two together so the paragraph never ends on one word.
+  const words = (text: string) => {
+    const w = text.split(" ");
+    return w.length > 2 ? [...w.slice(0, -2), w.slice(-2).join("\u00a0")] : w;
+  };
+  const lead = words(t("lead"));
+  const body = words(t("body"));
 
   useLayoutEffect(() => {
     if (!near) return;
@@ -37,40 +42,32 @@ export default function AboutText() {
     const gsap = setupGsap();
 
     const ctx = gsap.context(() => {
-      // Word by word: up 0.35em, from orange to the paragraph's own color, out
-      // of an 8px blur. Touch screens skip the blur: animating it while
-      // scrolling stutters on Safari iOS. The weight stays put, so the lines
-      // never reflow while the words come in.
+      // Everything here is scrubbed: it plays forward as the section scrolls in
+      // and rewinds when it scrolls back out, instead of firing once.
+      //
+      // Word by word: up 0.35em, from orange to the paragraph's own color. No
+      // blur: a scrubbed blur on every word stutters while scrolling.
       const text = root.querySelector<HTMLElement>("[data-about-text]")!;
       const em = parseFloat(getComputedStyle(text).fontSize);
       gsap.from(text.querySelectorAll("[data-word]"), {
-        opacity: 0,
+        opacity: 0.08,
         y: 0.35 * em,
         color: "#ff6600",
-        ...(isTouchScreen() ? {} : { filter: "blur(8px)" }),
-        duration: 0.75,
-        ease: CustomEase.create("letterIn", "0.2, 0.7, 0.2, 1"),
-        stagger: 0.03,
-        clearProps: "all",
-        scrollTrigger: { trigger: text, start: "top 80%", once: true },
+        ease: "power2.out",
+        stagger: 0.04,
+        scrollTrigger: { trigger: text, start: "top 85%", end: "bottom 55%", scrub: 0.6 },
       });
-      gsap.fromTo(
-        "[data-portrait]",
-        { clipPath: "inset(100% 0 0 0)" },
-        {
-          clipPath: "inset(0% 0 0 0)",
-          duration: 1.1,
-          ease: "power4.out",
-          scrollTrigger: { trigger: "[data-portrait]", start: "top 85%", once: true },
-        }
-      );
+      // The portrait opens from the bottom while the photo settles from a zoom.
+      const portrait = root.querySelector<HTMLElement>("[data-portrait]")!;
+      const scrub = { trigger: portrait, start: "top 92%", end: "top 40%", scrub: 0.6 };
+      gsap.fromTo(portrait, { clipPath: "inset(100% 0 0 0 round 28px)" }, { clipPath: "inset(0% 0 0 0 round 28px)", ease: "power2.out", scrollTrigger: scrub });
+      gsap.fromTo(portrait.querySelector("img"), { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: scrub });
       gsap.from("[data-fact]", {
         autoAlpha: 0,
-        y: 16,
-        duration: 0.8,
-        ease: "power3.out",
-        stagger: 0.12,
-        scrollTrigger: { trigger: "[data-facts]", start: "top 90%", once: true },
+        y: 32,
+        ease: "power2.out",
+        stagger: 0.15,
+        scrollTrigger: { trigger: "[data-facts]", start: "top 95%", end: "top 65%", scrub: 0.6 },
       });
     }, root);
 
@@ -96,14 +93,14 @@ export default function AboutText() {
         <div className="flex flex-col gap-6 md:flex-row md:items-stretch md:gap-12">
           <div
             data-portrait
-            className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-card bg-[var(--color-line-1)] md:aspect-auto md:min-h-[280px] md:w-[clamp(200px,19vw,280px)]"
+            className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-card bg-[var(--color-line-1)] md:aspect-auto md:min-h-[360px] md:w-[clamp(240px,24vw,360px)]"
           >
             <Image
               src="/images/about_me.webp"
               alt="Jesús Hernández"
               fill
               className="object-cover object-[50%_15%]"
-              sizes="(max-width: 768px) 100vw, 280px"
+              sizes="(max-width: 768px) 100vw, 360px"
             />
             {/* Film grain over the portrait, like the rest of the page. */}
             <div
@@ -116,7 +113,7 @@ export default function AboutText() {
             data-about-text
             className="min-w-0 max-w-[1040px] self-center text-2xl md:text-[clamp(1.75rem,1.1rem+1.35vw,2.625rem)] leading-[1.25] font-medium tracking-[-0.02em] text-pretty"
           >
-            {renderWords(lead, "text-[var(--black)]")}
+            {renderWords(lead, "font-extrabold tracking-[-0.03em] text-[var(--black)]")}
             {renderWords(body, "text-[var(--color-ink-4)]")}
           </p>
         </div>

@@ -82,8 +82,22 @@ export const WORKS: Work[] = [
     links: [{ type: "website", href: "https://restoexp.com/", label: "Visit website" }],
   },
   {
-    id: "ristario",
+    id: "oneup-puzzles",
     index: "03",
+    category: "Design & Development",
+    title: "A logic puzzle game, on phone and web",
+    titleLines: ["A logic puzzle game,", "on phone and web"],
+    productName: "OneUp Puzzles",
+    role: "Design & Development",
+    description:
+      "OneUp is a logic puzzle game made by KoolUncle. I designed the experience and the interface, and built the mobile app with React Native and Expo. On the web I built the puzzle app: play the bundled puzzles, edit your own, follow a step-by-step solving analysis, and generate new puzzles with live progress, all in light and dark themes.",
+    cover: "/images/oneup/cover.webp",
+    technologies: ["React Native", "Expo", "ReactJS", "TypeScript", "Vite", "Zustand", "Web Workers"],
+    tools: [],
+  },
+  {
+    id: "ristario",
+    index: "04",
     category: "Design & Development",
     title: "A free QR menu, priced in two currencies",
     titleLines: ["A free QR menu,", "priced in two currencies"],
@@ -114,7 +128,7 @@ export const WORKS: Work[] = [
   },
   {
     id: "move-the-chain",
-    index: "04",
+    index: "05",
     category: "UX/UI Design & Frontend Dev",
     title: "SaaS Platform",
     productName: "Move The Chain",
@@ -132,7 +146,7 @@ export const WORKS: Work[] = [
   },
   {
     id: "fundacion-pataro",
-    index: "05",
+    index: "06",
     category: "Design & Development",
     title: "Six health programs, one site built to be found",
     titleLines: ["Six health programs,", "one site built to be found"],
