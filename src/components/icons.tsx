@@ -12,6 +12,7 @@ import {
   ArrowUpRight as PArrowUpRight,
   BehanceLogo as PBehanceLogo,
   BookOpenText as PBookOpenText,
+  Briefcase as PBriefcase,
   Code as PCode,
   Compass as PCompass,
   Devices as PDevices,
@@ -92,6 +93,7 @@ export const RocketLaunch = duotone(PRocketLaunch);
 export const SpeakerHigh = duotone(PSpeakerHigh);
 export const SpeakerSlash = duotone(PSpeakerSlash);
 export const TreeStructure = duotone(PTreeStructure);
+export const Briefcase = duotone(PBriefcase);
 export const User = duotone(PUser);
 export const Users = duotone(PUsers);
 export const Warning = duotone(PWarning);

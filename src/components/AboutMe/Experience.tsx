@@ -271,9 +271,9 @@ function Logo({ src, big = false }: { src: string; big?: boolean }) {
 /** "Present": a small tag with a dot, on the current job. */
 function Present({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5 rounded-full bg-[var(--color-ink-1)] py-2 pr-3.5 pl-3 font-mono text-base uppercase leading-none tracking-[0.08em] text-[var(--color-bg)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_-8px_rgba(0,0,0,0.5)]">
-      <span aria-hidden className="live-dot relative grid size-2.5 place-items-center">
-        <span className="size-2.5 rounded-full bg-[#4ade80] shadow-[0_0_8px_1px_rgba(74,222,128,0.7)]" />
+    <span className="inline-flex items-center gap-2 rounded-full border border-current/25 bg-white/10 py-1 pr-2.5 pl-2 font-mono text-sm uppercase leading-none tracking-[0.1em] opacity-90">
+      <span aria-hidden className="live-dot relative grid size-1.5 place-items-center">
+        <span className="size-1.5 rounded-full bg-[#4ade80]" />
       </span>
       {label}
     </span>

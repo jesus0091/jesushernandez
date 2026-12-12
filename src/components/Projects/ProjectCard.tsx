@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, Briefcase } from "@/components/icons";
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -28,7 +28,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/works/${p.id}`}
-      className="group relative block overflow-hidden rounded-card p-1.5 border border-black/[0.06] bg-white/70 backdrop-blur-sm pointer-coarse:backdrop-blur-none transition-colors duration-300 ease-out hover:border-black/[0.12] hover:bg-white"
+      className="group relative block overflow-hidden rounded-card p-1.5 border border-black/[0.06] bg-white transition-colors duration-300 ease-out hover:border-black/[0.12]"
     >
       <article>
         {/* Covers are exported at 1600×707, inset 6px so the card frames them. */}
@@ -56,7 +56,12 @@ export default function ProjectCard({ project }: { project: Project }) {
               {p.productName}
             </h3>
 
-            <p className="mt-1 text-sm text-[var(--muted)]">{role}</p>
+            <p className="mt-2 flex items-center gap-2 text-base md:text-lg leading-none text-[var(--muted)]">
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--color-accent-soft)] text-[var(--color-accent-ink)]">
+                <Briefcase size={15} />
+              </span>
+              {role}
+            </p>
           </div>
 
           <span
